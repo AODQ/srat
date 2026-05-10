@@ -22,11 +22,12 @@ inline f32v4x8 srat::MaterialFragmentUnlit::shade(
 			input.material
 		)
 	);
+	return f32v4x8_splat(1.f, 1.0f, 1.0f, 1.0f); // default white
 	if (paramBlock.albedoTexture.id == 0) {
 		return paramBlock.albedoColor;
 	}
 	f32v4x8 const albedo = (
 		srat::gfx::image_sample(paramBlock.albedoTexture, input.uv)
 	);
-	return albedo * paramBlock.albedoColor;
+	return albedo * paramBlock.albedoColor * input.color;
 }

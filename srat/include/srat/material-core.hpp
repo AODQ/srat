@@ -13,6 +13,7 @@ struct FragmentInput {
 	// interpolated vertex outputs
 	f32v2x8 uv;
 	f32v3x8 normal;
+	f32v4x8 color;
 
 	// material data pointer, e.g. 'MaterialParameterBlockUnlit'
 	void const * material;

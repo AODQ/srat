@@ -47,6 +47,7 @@ static srat::TileTriangleData make_triangle(
 		.perspectiveW = srat::array<float,		3> { perspW[0], perspW[1], perspW[2] },
 		.uv		   = srat::array<f32v2,		3> { f32v2 { 0.f, 0.f }, { 0.f, 0.f }, { 0.f, 0.f } },
 		.normal	   = srat::array<f32v3,		3> { f32v3 { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f } },
+		.color	   = srat::array<f32v4,		3> { color[0], color[1], color[2] },
 	};
 }
 
@@ -185,6 +186,7 @@ TEST_CASE("tile grid [bin preserves triangle data]") {
 		.perspectiveW = { perspW[0], perspW[1], perspW[2] },
 		.uv			= { f32v2 { 0.f, 0.f }, { 0.f, 0.f }, { 0.f, 0.f } },
 		.normal		= { f32v3 { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f } },
+		.color		= { color[0], color[1], color[2] },
 	};
 	srat::tile_grid_bin_triangle_bbox(grid, tri);
 
@@ -229,6 +231,7 @@ TEST_CASE("tile grid [triangle spanning 2x1 tiles]") {
 		.perspectiveW = { perspW[0], perspW[1], perspW[2] },
 		.uv			= { f32v2 { 0.f, 0.f }, { 0.f, 0.f }, { 0.f, 0.f } },
 		.normal		= { f32v3 { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f } },
+		.color		= { col[0], col[1], col[2] },
 	};
 	srat::tile_grid_bin_triangle_bbox(grid, tri);
 
@@ -257,6 +260,7 @@ TEST_CASE("tile grid [triangle spanning 2x2 tiles]") {
 		.perspectiveW = { perspW[0],perspW[1],perspW[2] },
 		.uv			= { f32v2 { 0.f, 0.f }, { 0.f, 0.f }, { 0.f, 0.f } },
 		.normal		= { f32v3 { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f } },
+		.color		= { col[0], col[1], col[2] },
 	};
 	srat::tile_grid_bin_triangle_bbox(grid, tri);
 
@@ -285,6 +289,7 @@ TEST_CASE("tile grid [same triangle index in all spanned tiles]") {
 		.perspectiveW = { perspW[0],perspW[1],perspW[2] },
 		.uv			= { f32v2 { 0.f, 0.f }, { 0.f, 0.f }, { 0.f, 0.f } },
 		.normal		= { f32v3 { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f } },
+		.color		= { col[0], col[1], col[2] },
 	};
 	srat::tile_grid_bin_triangle_bbox(grid, tri);
 
@@ -411,6 +416,7 @@ TEST_CASE("tile grid [triangle data survives source going out of scope]") {
 			.perspectiveW = { perspW[0],perspW[1],perspW[2] },
 			.uv			= { f32v2 { 0.f, 0.f }, { 0.f, 0.f }, { 0.f, 0.f } },
 			.normal		= { f32v3 { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f }, { 0.f, 0.f, 1.f } },
+			.color		= { col[0], col[1], col[2] },
 		};
 		srat::tile_grid_bin_triangle_bbox(grid, tri);
 		triIdx = srat::tile_grid_bin(grid, { 0, 0 }).triangleIndices[0];

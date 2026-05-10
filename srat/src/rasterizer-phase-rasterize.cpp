@@ -150,6 +150,9 @@ static void rasterize_triangle(
 	f32v3 const normal0 = tri.normal[0];
 	f32v3 const normal1 = tri.normal[1];
 	f32v3 const normal2 = tri.normal[2];
+	f32v4 const color0 = tri.color[0];
+	f32v4 const color1 = tri.color[1];
+	f32v4 const color2 = tri.color[2];
 // NOLINTBEGIN(cppcoreguidelines-pro-type-member-init)
 	alignas(32) srat::array<f32, 8> depth16Lanes;
 	alignas(32) srat::array<u32, 8> maskLanes;
@@ -264,6 +267,22 @@ static void rasterize_triangle(
 			/*w2Start=*/ w2Start * rcpArea
 		)
 	);
+	auto color = (
+		srat::Interpolant<f32v4>::make(
+			/*a0=*/ color0,
+			/*a1=*/ color1,
+			/*a2=*/ color2,
+			/*dw0dx=*/ dw0Dx * rcpArea,
+			/*dw1dx=*/ dw1Dx * rcpArea,
+			/*dw2dx=*/ dw2Dx * rcpArea,
+			/*dw0dy=*/ dw0Dy * rcpArea,
+			/*dw1dy=*/ dw1Dy * rcpArea,
+			/*dw2dy=*/ dw2Dy * rcpArea,
+			/*w0Start=*/ w0Start * rcpArea,
+			/*w1Start=*/ w1Start * rcpArea,
+			/*w2Start=*/ w2Start * rcpArea
+		)
+	);
 	auto depth = (
 		srat::Interpolant<f32>::make(
 			/*a0=*/ d0,
@@ -351,6 +370,7 @@ static void rasterize_triangle(
 		);
 		f32v2x8 laneUvIt = uv.simdRow(laneOffsetsSkipped);
 		f32v3x8 laneNormalIt = normal.simdRow(laneOffsetsSkipped);
+		f32v4x8 laneColorIt = color.simdRow(laneOffsetsSkipped);
 		f32x8 laneDepthIt = depth.simdRow(laneOffsetsSkipped);
 		f32x8 laneInvWIt = invW.simdRow(laneOffsetsSkipped);
 
@@ -375,11 +395,13 @@ static void rasterize_triangle(
 				f32x8 const wPersp = laneInvWIt.reciprocal(); // TODO newton rhaps?
 				f32v2x8 const interpUv = laneUvIt * wPersp;
 				f32v3x8 const interpNormal = f32v3x8_normalize(laneNormalIt);
+				f32v4x8 const interpColor = laneColorIt;
 				f32x8 const interpDepth = laneDepthIt;
 
 				srat::FragmentInput const fragmentInput {
 					.uv = interpUv,
 					.normal = interpNormal,
+					.color = interpColor,
 					.material = materialData,
 				};
 				f32v4x8 finalColor = FusedShaderFragment::shade(fragmentInput);

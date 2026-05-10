@@ -80,7 +80,7 @@ inline f32v4x8 srat::MaterialFragmentPbrMetallicRoughness::shade(
 	f32v3x8 const baseNormal = input.normal;
 	[[maybe_unused]] f32v3x8 normal = f32v3x8_normalize(baseNormal + detailedNormals);
 
-	return albedo;
+	return albedo * input.color;
 
 	// // apply basic pbr shading for now, using roughnses metalic and normal
 	// // this is really shitty but it's okay for now

@@ -21,6 +21,7 @@ namespace srat::gfx {
 		VertexAttributeDescriptor position;
 		VertexAttributeDescriptor normal;
 		VertexAttributeDescriptor uv;
+		VertexAttributeDescriptor color;
 	};
 
 	struct DrawInfo {

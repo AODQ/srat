@@ -96,5 +96,8 @@ void srat::rasterizer_phase_vertex(
 		params.outNormals[outAttrIdx + 0] = attr_fetch<f32v3>(va.normal, i0);
 		params.outNormals[outAttrIdx + 1] = attr_fetch<f32v3>(va.normal, i1);
 		params.outNormals[outAttrIdx + 2] = attr_fetch<f32v3>(va.normal, i2);
+		params.outColors[outAttrIdx + 0] = attr_fetch<f32v4>(va.color, i0);
+		params.outColors[outAttrIdx + 1] = attr_fetch<f32v4>(va.color, i1);
+		params.outColors[outAttrIdx + 2] = attr_fetch<f32v4>(va.color, i2);
 	}
 }

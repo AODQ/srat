@@ -165,6 +165,10 @@ void run_perf_vertex(PerfSuiteConfig const & config)
 				.byteStride = sizeof(f32v2),
 				.data = vec2slice(rawUvs),
 			},
+			.color = {
+				.byteStride = 0,
+				.data = srat::slice<u8 const>(),
+			},
 		},
 		.indices = srat::slice(rawIndices.data(), rawIndices.size()),
 		.indexCount = vertCount,
@@ -181,6 +185,7 @@ void run_perf_vertex(PerfSuiteConfig const & config)
 			.outPerspectiveW = srat::slice(outPerspW.data(), vertCount),
 			.outUvs = srat::slice(outUv.data(), vertCount),
 			.outNormals = srat::slice<f32v3>(), // not used in shader
+			.outColors = srat::slice<f32v4>(), // not used in shader
 			.attrOffset = 0,
 		});
 	}
@@ -216,6 +221,7 @@ void run_perf_binning(PerfSuiteConfig const & config)
 			.triangleNormals = srat::slice(
 				wl.normals.data(), wl.normals.size()
 			),
+			.triangleColors = srat::slice<f32v4>(), // not used in shader
 		});
 	}
 
@@ -255,6 +261,7 @@ void run_perf_raster(PerfSuiteConfig const & config)
 			.triangleNormals = srat::slice(
 				wl.normals.data(), wl.normals.size()
 			),
+			.triangleColors = srat::slice<f32v4>(), // not used in shader
 		});
 	}
 
@@ -366,6 +373,7 @@ void bin_vout(
 		.trianglePerspectiveW = srat::slice(vout.perspW.data(), triVertCount),
 		.triangleUvs          = srat::slice(vout.uvs.data(), triVertCount),
 		.triangleNormals      = srat::slice(vout.normals.data(), triVertCount),
+		.triangleColors       = srat::slice<f32v4>(), // not used in shader
 	});
 }
 
@@ -383,6 +391,7 @@ void bin_perf_workload(
 		.trianglePerspectiveW = srat::slice(wl.perspectiveW.data(), triVertCount),
 		.triangleUvs       = srat::slice(wl.uvs.data(), triVertCount),
 		.triangleNormals      = srat::slice(wl.normals.data(), triVertCount),
+		.triangleColors       = srat::slice<f32v4>(), // not used in shader
 	});
 }
 
@@ -414,6 +423,7 @@ void transform_model(
 			.outPerspectiveW = srat::slice(vout.perspW.data(), totalVerts),
 			.outUvs       = srat::slice(vout.uvs.data(), totalVerts),
 			.outNormals    = srat::slice(vout.normals.data(), totalVerts),
+			.outColors     = srat::slice<f32v4>(), // not used in shader
 			.attrOffset      = offset,
 		});
 		offset += di.indexCount;
@@ -448,6 +458,7 @@ PerfResult test_model_vertex(
 				.outPerspectiveW = srat::slice(vout.perspW.data(), totalVerts),
 				.outUvs       = srat::slice(vout.uvs.data(), totalVerts),
 				.outNormals    = srat::slice(vout.normals.data(), totalVerts),
+				.outColors     = srat::slice<f32v4>(), // not used in shader
 				.attrOffset      = offset,
 			});
 			offset += di.indexCount;
@@ -678,6 +689,7 @@ PerfResult test_worstcase_vertex(PerfSuiteStartupConfig const & cfg)
 			.position = { sizeof(f32v3), vec2slice(rawPositions) },
 			.normal   = { 0,             srat::slice<u8 const>() },
 			.uv    = { sizeof(f32v4), vec2slice(rawUvs)    },
+			.color = { 0,             srat::slice<u8 const>() },
 		},
 		.indices    = srat::slice(rawIndices.data(), rawIndices.size()),
 		.indexCount = vertCount,
@@ -693,6 +705,7 @@ PerfResult test_worstcase_vertex(PerfSuiteStartupConfig const & cfg)
 			.outPerspectiveW = srat::slice(outPerspW.data(), vertCount),
 			.outUvs       = srat::slice(outUv.data(), vertCount),
 			.outNormals    = srat::slice<f32v3>(), // not used in shader
+			.outColors     = srat::slice<f32v4>(), // not used in shader
 			.attrOffset      = 0,
 		});
 	});

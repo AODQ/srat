@@ -1,0 +1,14 @@
+srat performance log
+================================================================================
+iterations per test: 100
+--------------------------------------------------------------------------------
+model-vertex                          avg   0.0006 ms  min   0.0006 ms  max   0.0008 ms
+model-binning                         avg   0.0012 ms  min   0.0011 ms  max   0.0039 ms
+model-raster                          avg   0.0163 ms  min   0.0106 ms  max   0.0495 ms
+fullscreen-triangle-raster            avg   0.0345 ms  min   0.0270 ms  max   0.1011 ms
+many-tris-per-bin-binning             avg   0.3544 ms  min   0.2985 ms  max   0.6487 ms
+many-tris-per-bin-raster              avg   2.2384 ms  min   1.5156 ms  max   3.9836 ms
+worstcase-vertex                      avg   0.3162 ms  min   0.2857 ms  max   0.4594 ms
+worstcase-binning                     avg   0.3277 ms  min   0.3044 ms  max   0.4062 ms
+worstcase-raster                      avg   7.8412 ms  min   6.5211 ms  max  15.1364 ms
+================================================================================

@@ -13,6 +13,7 @@ namespace srat {
 		srat::slice<triangle_perspective_w_t> trianglePerspectiveW;
 		srat::slice<f32v2> triangleUvs;
 		srat::slice<f32v3> triangleNormals;
+		srat::slice<f32v4> triangleColors;
 	};
 
 	void rasterizer_phase_bin(

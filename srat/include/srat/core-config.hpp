@@ -23,6 +23,11 @@ bool & srat_sequential_writes();
 bool & srat_rasterize_parallel();
 bool & srat_vertex_parallel();
 
+// just a temp hack to change shader mode at runtime
+enum struct ShaderMode {
+	MaterialUnlit,
+};
+
 // -----------------------------------------------------------------------------
 // -- tracy
 // -----------------------------------------------------------------------------

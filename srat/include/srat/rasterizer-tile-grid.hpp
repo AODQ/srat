@@ -20,6 +20,7 @@ namespace srat {
 		srat::array<float, 3> perspectiveW {};
 		srat::array<f32v2, 3> uv {};
 		srat::array<f32v3, 3> normal {};
+		srat::array<f32v4, 3> color {};
 	};
 
 	// tile bin structure

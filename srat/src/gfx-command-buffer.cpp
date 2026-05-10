@@ -88,6 +88,7 @@ void sgfx::command_buffer_submit(
 	static std::vector<triangle_perspective_w_t> cachedAttrPerspW;
 	static std::vector<f32v2> cachedAttrUv;
 	static std::vector<f32v3> cachedAttrNormal;
+	static std::vector<f32v4> cachedAttrColor;
 	// this wil enable parallelization of vertex processing
 	static std::vector<size_t> cachedAttrOffsetsPerDrawCommand;
 
@@ -96,6 +97,7 @@ void sgfx::command_buffer_submit(
 	cachedAttrPerspW.clear();
 	cachedAttrUv.clear();
 	cachedAttrNormal.clear();
+	cachedAttrColor.clear();
 	cachedAttrOffsetsPerDrawCommand.clear();
 
 	// -- break up draw commands into smaller batches to allow parallelization
@@ -169,6 +171,7 @@ void sgfx::command_buffer_submit(
 		cachedAttrPerspW.resize(numTriangles*3);
 		cachedAttrUv.resize(numTriangles*3);
 		cachedAttrNormal.resize(numTriangles*3);
+		cachedAttrColor.resize(numTriangles*3);
 
 		Let cachedAttrPosSlice = srat::slice(cachedAttrPos.data(), numTriangles*3);
 		Let cachedAttrDepthSlice = (
@@ -182,6 +185,9 @@ void sgfx::command_buffer_submit(
 		);
 		Let cachedAttrNormalSlice = (
 			srat::slice((f32v3*)cachedAttrNormal.data(), numTriangles*3)
+		);
+		Let cachedAttrColorSlice = (
+			srat::slice((f32v4*)cachedAttrColor.data(), numTriangles*3)
 		);
 
 		// -- verify every attribute has data (for now)
@@ -236,6 +242,7 @@ void sgfx::command_buffer_submit(
 						.outPerspectiveW = cachedAttrPerspWSlice,
 						.outUvs = cachedAttrUvSlice,
 						.outNormals = cachedAttrNormalSlice,
+						.outColors = cachedAttrColorSlice,
 						.attrOffset = attrOffset,
 					});
 				}
@@ -264,6 +271,7 @@ void sgfx::command_buffer_submit(
 				.trianglePerspectiveW = cachedAttrPerspWSlice,
 				.triangleUvs = cachedAttrUvSlice,
 				.triangleNormals = cachedAttrNormalSlice,
+				.triangleColors = cachedAttrColorSlice,
 			});
 		}
 
